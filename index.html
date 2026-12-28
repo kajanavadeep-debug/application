@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaCart — a clean demo storefront for a GitHub Pages experiment.">
+  <title>NovaCart | Everyday essentials</title>
+  <style>
+    :root{--ink:#17211d;--muted:#68756e;--paper:#f7f8f4;--green:#246b50;--lime:#d7f36a;--line:#e5e9e2;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper)}
+    button,input{font:inherit}button{cursor:pointer}.topbar{background:var(--ink);color:#eaf1e9;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.08em}
+    header{height:76px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .logo{font-size:23px;font-weight:850;letter-spacing:-1.3px}.logo span{color:var(--green)}nav{display:flex;gap:28px}nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--green)}
+    .head-actions{display:flex;align-items:center;gap:12px}.search{border:1px solid var(--line);border-radius:30px;padding:10px 15px;width:190px;outline:none}.cart-btn{border:0;background:var(--ink);color:white;border-radius:30px;padding:11px 17px;font-weight:700}.cart-count{background:var(--lime);color:var(--ink);border-radius:50%;padding:2px 7px;margin-left:5px}
+    main{max-width:1200px;margin:auto;padding:34px 24px 70px}.hero{background:#dfe9dc;border-radius:24px;min-height:390px;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;position:relative}
+    .hero-copy{padding:65px 0 55px 7%;z-index:1}.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--green)}h1{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-3px;margin:17px 0}.hero p{color:#52635a;max-width:390px;line-height:1.7}.primary{display:inline-block;margin-top:16px;background:var(--green);color:#fff;text-decoration:none;border:0;border-radius:30px;padding:14px 22px;font-weight:700}
+    .hero-art{display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 55% 48%,#f8f7e9 0 24%,transparent 25%),linear-gradient(135deg,#dfe9dc,#c7d9cb)}.hero-art:before{content:"";width:240px;height:240px;border-radius:50%;background:#b7cdb9;position:absolute}.hero-art img{width:min(75%,390px);height:330px;object-fit:cover;border-radius:48% 48% 22px 22px;position:relative;box-shadow:0 24px 50px #536b5830}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:55px 0 22px}.section-head h2{font-size:30px;letter-spacing:-1.2px;margin:0}.section-head p{color:var(--muted);margin:7px 0 0;font-size:14px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:30px;color:var(--muted);font-size:13px}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #20362912}.product-img{height:215px;background:#edf0e9;position:relative}.product-img img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:12px;left:12px;background:#fff;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.06em}.product-info{padding:15px}.product-info small{color:var(--muted)}.product-info h3{font-size:15px;margin:7px 0}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.price{font-weight:800}.add{border:0;background:#e8f1e9;color:var(--green);font-weight:800;border-radius:50%;width:35px;height:35px;font-size:20px}.add:hover{background:var(--green);color:white}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:55px}.feature{padding:22px;background:#fff;border:1px solid var(--line);border-radius:15px}.feature b{display:block;margin:10px 0 5px}.feature p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}.feature-icon{font-size:22px}
+    footer{background:var(--ink);color:#dce6dd;padding:35px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}footer p{color:#aebbb1;margin:7px 0}
+    .overlay{display:none;position:fixed;inset:0;background:#101a16a8;z-index:10;justify-content:flex-end}.overlay.open{display:flex}.drawer{background:white;width:min(420px,100%);height:100%;padding:25px;display:flex;flex-direction:column}.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer h2{margin:0}.close{border:0;background:#eef1ed;border-radius:50%;width:36px;height:36px;font-size:20px}.cart-items{overflow:auto;flex:1;margin:20px 0}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.cart-item small{display:block;color:var(--muted);margin-top:4px}.remove{border:0;background:none;color:#a34c43}.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px}.checkout{width:100%;margin-top:15px;padding:14px;border:0;border-radius:30px;background:var(--green);color:white;font-weight:800}.empty{color:var(--muted);text-align:center;margin-top:50px}
+    @media(max-width:850px){nav{display:none}.products{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-copy{padding:45px 8% 20px}.hero-art{min-height:250px}.hero-art img{height:220px}.section-head{align-items:start;gap:18px;flex-direction:column}}
+    @media(max-width:520px){header{padding:0 17px;height:66px}.search{width:125px}.head-actions{gap:6px}.cart-btn{padding:10px 12px}.products{gap:10px}.product-img{height:155px}.product-info{padding:11px}.features{grid-template-columns:1fr}main{padding:20px 14px 45px}.hero{border-radius:17px}.hero-copy{padding-top:38px}h1{letter-spacing:-2px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">A LITTLE SOMETHING GOOD — FREE SHIPPING ON ORDERS OVER ₹1,499</div>
+  <header>
+    <div class="logo">nova<span>cart.</span></div>
+    <nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">Why NovaCart</a></nav>
+    <div class="head-actions">
+      <input class="search" id="search" type="search" placeholder="Search products..." aria-label="Search products">
+      <button class="cart-btn" id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">THE EVERYDAY EDIT · 2026</div>
+        <h1>Good things.<br>Better everyday.</h1>
+        <p>Thoughtful essentials for your desk, your downtime, and everywhere in between. Find your next favourite thing.</p>
+        <a class="primary" href="#shop">Explore the collection ↗</a>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=85" alt="Minimal everyday lifestyle products">
+      </div>
+    </section>
+    <section id="shop">
+      <div class="section-head">
+        <div><div class="eyebrow">CURATED FOR YOU</div><h2>Popular picks</h2><p>Useful little upgrades, made to fit your day.</p></div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="All">All</button>
+          <button class="filter" data-category="Lifestyle">Lifestyle</button>
+          <button class="filter" data-category="Tech">Tech</button>
+          <button class="filter" data-category="Accessories">Accessories</button>
+        </div>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+    <section class="features" id="about">
+      <div class="feature"><span class="feature-icon">✦</span><b>Picked with purpose</b><p>Simple, useful products selected for everyday living.</p></div>
+      <div class="feature"><span class="feature-icon">♧</span><b>Easy on the planet</b><p>We aim for less waste and more thoughtful choices.</p></div>
+      <div class="feature"><span class="feature-icon">♡</span><b>Here to help</b><p>A friendly demo storefront with a clean, simple shopping flow.</p></div>
+    </section>
+  </main>
+  <footer><div><div class="logo">nova<span style="color:#d7f36a">cart.</span></div><p>Everyday essentials, thoughtfully found.</p></div><div>© 2026 NovaCart · Demo project for GitHub Pages</div></footer>
+
+  <div class="overlay" id="overlay">
+    <aside class="drawer">
+      <div class="drawer-head"><h2>Your bag</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="total"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+      <button class="checkout" id="checkout">Continue to checkout</button>
+    </aside>
+  </div>
+  <script>
+    const products = [
+      {id:1,name:"Ceramic Coffee Mug",category:"Lifestyle",price:499,tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=80"},
+      {id:2,name:"Wireless Headphones",category:"Tech",price:1499,tag:"POPULAR",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80"},
+      {id:3,name:"Everyday Backpack",category:"Accessories",price:1899,tag:"NEW",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80"},
+      {id:4,name:"Minimal Desk Lamp",category:"Lifestyle",price:1299,tag:"STAFF PICK",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80"},
+      {id:5,name:"Classic Wristwatch",category:"Accessories",price:2199,tag:"TIMELESS",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80"},
+      {id:6,name:"Portable Speaker",category:"Tech",price:999,tag:"ON THE GO",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80"},
+      {id:7,name:"Glass Water Bottle",category:"Lifestyle",price:399,tag:"DAILY ESSENTIAL",image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=80"},
+      {id:8,name:"Canvas Tote Bag",category:"Accessories",price:599,tag:"EASY CARRY",image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80"}
+    ];
+    let cart = [];
+    let category = "All";
+    const money = n => "₹" + n.toLocaleString("en-IN");
+    const productGrid = document.getElementById("products");
+    function renderProducts(){
+      const query = document.getElementById("search").value.toLowerCase();
+      const shown = products.filter(p => (category==="All" || p.category===category) && p.name.toLowerCase().includes(query));
+      productGrid.innerHTML = shown.length ? shown.map(p => `
+        <article class="product">
+          <div class="product-img"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="tag">${p.tag}</span></div>
+          <div class="product-info"><small>${p.category}</small><h3>${p.name}</h3>
+            <div class="price-row"><span class="price">${money(p.price)}</span><button class="add" data-add="${p.id}" aria-label="Add ${p.name} to bag">+</button></div>
+          </div>
+        </article>`).join("") : '<p class="empty">No products found. Try another search.</p>';
+    }
+    function renderCart(){
+      document.getElementById("cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
+      document.getElementById("cartItems").innerHTML = cart.length ? cart.map(i=>`
+        <div class="cart-item"><div><b>${i.name}</b><small>${money(i.price)} × ${i.qty}</small></div><div><b>${money(i.price*i.qty)}</b><br><button class="remove" data-remove="${i.id}">Remove</button></div></div>`).join("") : '<p class="empty">Your bag is waiting for something lovely.</p>';
+      document.getElementById("subtotal").textContent = money(cart.reduce((s,i)=>s+i.price*i.qty,0));
+    }
+    productGrid.addEventListener("click",e=>{const id=Number(e.target.dataset.add);if(!id)return;const p=products.find(x=>x.id===id);const item=cart.find(x=>x.id===id);item?item.qty++:cart.push({...p,qty:1});renderCart();});
+    document.getElementById("cartItems").addEventListener("click",e=>{const id=Number(e.target.dataset.remove);if(!id)return;cart=cart.filter(x=>x.id!==id);renderCart();});
+    document.getElementById("search").addEventListener("input",renderProducts);
+    document.getElementById("filters").addEventListener("click",e=>{if(!e.target.dataset.category)return;category=e.target.dataset.category;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===e.target));renderProducts();});
+    const overlay=document.getElementById("overlay");
+    document.getElementById("openCart").onclick=()=>overlay.classList.add("open");
+    document.getElementById("closeCart").onclick=()=>overlay.classList.remove("open");
+    overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.classList.remove("open");});
+    document.getElementById("checkout").onclick=()=>alert("Demo checkout only — connect a payment provider to accept real orders.");
+    renderProducts();renderCart();
+  </script>
+</body>
+</html>
